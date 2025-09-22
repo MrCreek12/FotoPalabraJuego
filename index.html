@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego del Fotógrafo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Juego del Fotógrafo</h1>
+    <!-- El objetivo ya no se muestra aquí -->
+    <div id="game-instructions">
+        <p><strong>Controles:</strong> Usa las <strong>flechas del teclado</strong> para mover la cámara y la <strong>barra espaciadora</strong> para tomar la foto.</p>
+    </div>
+
+    <div id="game-container">
+        <div id="game-world"></div>
+
+        <div id="camera-overlay">
+            <!-- NUEVO: Elemento para mostrar el objetivo animado -->
+            <div id="objective-display"></div>
+
+            <!-- El resto de la interfaz sigue igual -->
+            <div class="corner-marker top-left"></div>
+            <!-- ... (resto de los elementos de la interfaz) ... -->
+            <div class="corner-marker top-right"></div>
+            <div class="corner-marker bottom-left"></div>
+            <div class="corner-marker bottom-right"></div>
+            <div class="focus-reticle">
+                <div class="reticle-corner tl"></div>
+                <div class="reticle-corner tr"></div>
+                <div class="reticle-corner bl"></div>
+                <div class="reticle-corner br"></div>
+                <div class="crosshair-plus">+</div>
+            </div>
+            <div class="top-ui">
+                <div class="info-group">
+                    <div class="battery"><div class="battery-level"></div></div>
+                    <div class="flash-icon">⚡</div>
+                </div>
+                <div class="info-group rec-info">
+                    <span>00:16:08:02</span>
+                    <span class="rec-dot"></span>
+                    <span>REC</span>
+                    <span class="quality">4K</span>
+                </div>
+            </div>
+            <div class="bottom-ui">
+                <span class="fps">60 FPS</span>
+                <div class="exposure-meter">
+                    <span>-</span><span>3</span><span>•</span><span>2</span><span>•</span><span>1</span><span>•</span><span class="zero">0</span><span>•</span><span>1</span><span>•</span><span>2</span><span>•</span><span>3</span><span>+</span>
+                </div>
+                <span class="menu">MENU ☰</span>
+            </div>
+        </div>
+        
+        <div id="flash-effect"></div>
+    </div>
+
+    <div id="feedback-message"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

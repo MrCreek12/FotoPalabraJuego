@@ -228,13 +228,18 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // --- FUNCIONES DE INTERACCIÓN Y UTILIDAD ---
 
-    function updateWorldPosition() {
-        const minX = gameContainer.offsetWidth - worldWidth;
-        const minY = gameContainer.offsetHeight - worldHeight;
-        worldX = Math.max(minX, Math.min(0, worldX));
-        worldY = Math.max(minY, Math.min(0, worldY));
+     function updateWorldPosition() {
+        const margin = 200; // margen extra para permitir ver más allá del borde
+        const minX = gameContainer.offsetWidth - worldWidth - margin;
+        const minY = gameContainer.offsetHeight - worldHeight - margin;
+        const maxX = margin;
+        const maxY = margin;
+
+        worldX = Math.max(minX, Math.min(maxX, worldX));
+        worldY = Math.max(minY, Math.min(maxY, worldY));
         gameWorld.style.transform = `translate(${worldX}px, ${worldY}px)`;
     }
+
 
     function takePhoto() {
         flashEffect.classList.add('flash');
